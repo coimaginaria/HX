@@ -1,24 +1,26 @@
 package com.humanslatam.panel;
 
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
-import androidx.browser.customtabs.CustomTabColorSchemeParams;
-import androidx.browser.customtabs.CustomTabsIntent;
 
-/** Abre el Panel del equipo en el Chrome del teléfono (Custom Tab), donde el PM ya entra con su enlace. */
+/** Abre el Panel del equipo en la app de Claude del teléfono (ya con sesión); si no puede, en el navegador. */
 public class MainActivity extends Activity {
     private static final String PANEL_URL = "https://claude.ai/artifact/K5G3Dv62f5M3akbQrBbpNx";
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        CustomTabColorSchemeParams colors = new CustomTabColorSchemeParams.Builder()
-            .setToolbarColor(0xFF231F1B).build();
-        CustomTabsIntent tab = new CustomTabsIntent.Builder()
-            .setDefaultColorSchemeParams(colors)
-            .setShowTitle(true)
-            .build();
-        tab.launchUrl(this, Uri.parse(PANEL_URL));
+        Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(PANEL_URL));
+        i.addCategory(Intent.CATEGORY_BROWSABLE);
+        i.setPackage("com.anthropic.claude");
+        try {
+            startActivity(i);
+        } catch (ActivityNotFoundException e) {
+            i.setPackage(null);
+            startActivity(i);
+        }
         finish();
     }
 }
