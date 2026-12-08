@@ -9,6 +9,17 @@ android {
         versionCode 1
         versionName '1.0'
     }
+    signingConfigs {
+        hx {
+            storeFile file('hx-panel.keystore')
+            storePassword 'hxpanel2026'
+            keyAlias 'hxpanel'
+            keyPassword 'hxpanel2026'
+        }
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.hx }
+    }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
 
